@@ -52,6 +52,7 @@ This repository includes the following programs and tools:
 * **uniq**
 * **updatedb**
 * **wc**
+* **zget**
 
 ## 📄 License
 

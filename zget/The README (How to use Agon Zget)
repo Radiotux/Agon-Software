@@ -1,0 +1,22 @@
+# AGON ZGET v1.2 - Bit-Perfect Downloader
+**By RAFD_Electrotux**
+
+Agon Zget is a lightweight, reliable HTTP file downloader for the Agon Light and
+its derivatives. It is designed to work with the ESP-01S (Zimodem firmware) at
+115200 bps without hardware flow control.
+
+### Features
+- **Bit-Perfect Transfers**: Synchronized engine ensures files are identical to
+the source (no headers or trailing 'OK' text).
+- **Safe-Write Logic**: Uses a 64-byte block buffer to prevent data corruption
+during SD card writes.
+- **Simple UI**: Two-column layout with dynamic size formatting (Bytes/KB).
+- **Open Source**: Free to use, modify, and redistribute.
+
+### How to use
+1. Run the `agon_server.py` script on your PC (ensure Python is installed).
+2. Place the files you want to share in the same folder as the script.
+3. On your Agon Light, run: `zget <your_pc_ip>`
+4. Select the file number from the menu and press ENTER.
+
+---
