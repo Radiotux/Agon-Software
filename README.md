@@ -51,6 +51,7 @@ This repository includes the following programs and tools:
 * **touch**
 * **uniq**
 * **updatedb**
+* **uptime**
 * **wc**
 * **zget**
 
