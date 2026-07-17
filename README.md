@@ -49,6 +49,7 @@ This repository includes the following programs and tools:
 * **sort**
 * **tail**
 * **touch**
+* **tscreen**
 * **uniq**
 * **updatedb**
 * **uptime**
