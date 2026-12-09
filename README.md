@@ -11,6 +11,7 @@ This repository contains a collection of software developments and utilities des
 * **Fab Agon Emulator:** https://github.com/tomm/fab-agon-emulator
 * **Agon VDP:** https://github.com/AgonPlatform/agon-vdp
 * **Agon MOS:** https://github.com/AgonPlatform/agon-mos
+* **Agon Documentación en español:** https://radiotux.github.io/Agon-Docs-ES/
 * **Agon Documentation:** Refer to the [Community Agon Platform Documentation](https://github.com/AgonPlatform/agon-docs) for comprehensive hardware and firmware guidelines.
 
 ## 🛠️ Compilation
