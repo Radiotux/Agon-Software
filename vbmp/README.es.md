@@ -14,6 +14,30 @@
 ---
 
 ## Mejoras Principales respecto a `bmpb`
+Mejoras Principales (Novedades)
+
+• Tramado ordenado Bayer 4×4 (-d / -dither): Algoritmo rápido basado únicamente en enteros para el eZ80 que suaviza degradados y fotografías al cuantizar a la paleta de 64 colores RGBA2222 del VDP.
+• Exportación directa a archivo .rgba2222 (-o / -out): Guarda los datos crudos de píxeles en formato RGBA2222 directamente en la tarjeta SD (sin ocupar memoria del VDP a menos que se indique -s o -b), listos para cargarse al instante desde programas en BBC BASIC o C.
+
+Tabla de Parámetros (Filas nuevas)
+
+| -dither | -d | Activa el tramado ordenado Bayer 4×4 durante la conversión a RGBA2222. |
+| -out <ruta> | -o | Exporta los datos crudos RGBA2222 directamente a un archivo en la tarjeta SD. |
+
+Ejemplos Adicionales
+
+
+5. Visor rápido con tramado Bayer 4×4
+
+vbmp foto.bmp -d
+
+Muestra foto.bmp centrada en pantalla aplicando tramado ordenado Bayer 4×4 y espera la pulsación de una tecla.
+
+6. Exportar un archivo .rgba2222 tramado para usarlo en tus propios programas
+
+vbmp foto.bmp -d -o foto.rgba2222
+
+Convierte foto.bmp con tramado Bayer 4×4 y escribe los bytes crudos RGBA2222 directamente en foto.rgba2222 en la tarjeta SD sin consumir memoria de buffers del VDP.
 
 * **Mayor compatibilidad de archivos BMP:** Soporta archivos `.bmp` de 8 bits indexados, 24 bits RGB y 32 bits RGBA, incluyendo cabeceras extendidas modernas **DIB V4/V5 (108 / 124 bytes)** y compresión `BI_BITFIELDS` (`3` / `6`) generadas por editores como GIMP o Photoshop.
 * **Sin fugas de memoria (RAM del eZ80):** Libera correctamente la memoria dinámica reservada para las cabeceras (`free(main_header)`) en todas las rutas de ejecución.

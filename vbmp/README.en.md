@@ -14,6 +14,29 @@
 ---
 
 ## Key Improvements over `bmpb`
+Key Improvements (Additions)
+
+• Bayer 4×4 Ordered Dithering (-d / -dither): Fast integer-only 4×4 Bayer ordered dithering on the eZ80 to smooth color gradients and photographs when quantizing to the VDP's 64-color RGBA2222 palette.
+• Direct .rgba2222 File Export (-o / -out): Exports raw, headerless RGBA2222 pixel data directly to the SD card (without needing to load into VDP RAM unless -s or -b is also specified), ready for instant loading in BBC BASIC or C programs.
+
+Usage Table (New Rows)
+
+| -dither | -d | Enable fast 4×4 Bayer ordered dithering during RGBA2222 conversion. |
+| -out <path> | -o | Export raw RGBA2222 bitmap data directly to a file on the SD card. |
+
+Additional Examples
+
+
+5. Quick Viewer with Bayer 4×4 Dithering
+
+vbmp photo.bmp -d
+Displays photo.bmp centered on screen with 4×4 ordered dithering enabled and waits for a keypress.
+
+6. Export a Dithered .rgba2222 File for Use in Your Own Programs
+
+vbmp photo.bmp -d -o photo.rgba2222
+
+Converts photo.bmp with 4×4 Bayer dithering and writes the raw RGBA2222 bytes straight to photo.rgba2222 on the SD card without consuming VDP buffer memory.
 
 * **Extended BMP Compatibility:** Supports 8-bit indexed, 24-bit RGB, and 32-bit RGBA `.bmp` files, including modern **DIB V4/V5 headers (108 / 124 bytes)** and `BI_BITFIELDS` compression (`3` / `6`) exported by editors such as GIMP or Photoshop.
 * **Memory Leak Fixes (eZ80 RAM):** Properly frees dynamically allocated header buffers (`free(main_header)`) across all execution paths.
