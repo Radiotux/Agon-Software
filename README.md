@@ -54,6 +54,7 @@ This repository includes the following programs and tools:
 * **uniq**
 * **updatedb**
 * **uptime**
+* **vbmp**
 * **wc**
 * **zget**
 
