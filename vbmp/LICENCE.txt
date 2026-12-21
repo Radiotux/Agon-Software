@@ -1,6 +1,6 @@
 zlib License
 
-Copyright (c) 2023-2026 Dean Belfield
+Copyright (c) 2023-2026 Dean Belfield https://github.com/breakintoprogram
 Copyright (c) 2026 Roberto Alex Figueroa (modifications and enhancements for vbmp)
 
 This software is provided 'as-is', without any express or implied
