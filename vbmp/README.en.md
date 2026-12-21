@@ -2,7 +2,7 @@
 
 *[Leer en español](README.es.md)*
 
-**`vbmp`** is an enhanced version of the **`bmpb`** command-line utility for **Agon Light** (and compatible eZ80/VDP systems running MOS). It reads Windows `.bmp` images directly from the SD card, converts them on the fly to the VDP native 64-color **`RGBA2222`** format, and either displays them centered on screen or loads them into VDP bitmap buffers for use in BBC BASIC or C programs.
+**`vbmp`** is an enhanced version of the **`bmpb`** command-line utility for **Agon Light** (and compatible eZ80/VDP systems running MOS), Originally created by Dean Belfield https://github.com/breakintoprogram. It reads Windows `.bmp` images directly from the SD card, converts them on the fly to the VDP native 64-color **`RGBA2222`** format, and either displays them centered on screen or loads them into VDP bitmap buffers for use in BBC BASIC or C programs.
 
 ---
 
