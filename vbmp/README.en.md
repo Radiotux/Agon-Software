@@ -8,7 +8,7 @@
 
 ## Credits & Origin
 
-* **Original utility (`bmpb`):** Created by **(HeathenUK)** and contributors from the **Agon Community**.
+* **Original utility (`bmpb`):** Created by **HeathenUK** [https://github.com/HeathenUK](https://github.com/HeathenUK) and contributors from the **Agon Community**.
 * **Enhanced version (`vbmp`):** Updated with extended BMP header support, memory leak fixes, VDP buffer cleanup, and improved CLI ergonomics.
 
 ---
