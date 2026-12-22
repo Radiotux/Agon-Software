@@ -1,7 +1,11 @@
 /*
- * Title:           vbmp - BMP Viewer, VDP Buffer Loader & RGBA2222 Exporter for Agon Light
- * Original Author: Dean Belfield / Agon Community (bmpb)
- * Updated:         v1.1 - Bayer 4x4 dithering (-d), RGBA2222 export (-o), V4/V5 BMPs & memory fixes
+ * SPDX-License-Identifier: MIT
+ *
+ * Title: vbmp - BMP Viewer, VDP Buffer Loader & RGBA2222 Exporter for Agon Light
+ * Original Author: HeathenUK (https://github.com/HeathenUK) / Agon Community (bmpb)
+ * Copyright (c) 2024 HeathenUK
+ * Copyright (c) 2026 Radiotux (vbmp enhancements)
+ * Updated: v1.1 - Bayer 4x4 dithering (-d), RGBA2222 export (-o), V4/V5 BMPs & memory fixes
  */
 
 #include <stdio.h>
