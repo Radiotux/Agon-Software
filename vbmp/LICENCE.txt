@@ -1,6 +1,6 @@
 Original work (bmpb) Copyright (c) HeathenUK (https://github.com/HeathenUK)
-No explicit license was provided in the original release.
-
+MIT License
+Copyright (c) 2024 HeathenUK
 Modifications and enhancements (vbmp) Copyright (c) 2026 Radiotux
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
