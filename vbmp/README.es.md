@@ -2,7 +2,7 @@
 
 *[Read in English](README.md)*
 
-**`vbmp`** es una versión mejorada de la utilidad de línea de comandos **`bmpb`** para **Agon Light** (y sistemas compatibles basados en eZ80/VDP con MOS), creada por **HeathenUK** [https://github.com/breakintoprogram](https://github.com/HeathenUK). Permite leer archivos de imagen `.bmp` directamente desde la tarjeta SD, convertirlos al vuelo al formato nativo de 64 colores del VDP (**`RGBA2222`**) y mostrarlos centrados en pantalla o cargarlos en *buffers* de video para usarlos desde BBC BASIC o programas en C.
+**`vbmp`** es una versión mejorada de la utilidad de línea de comandos **`bmpb`** para **Agon Light** (y sistemas compatibles basados en eZ80/VDP con MOS), creada por **HeathenUK** [https://github.com/HeathenUK](https://github.com/HeathenUK). Permite leer archivos de imagen `.bmp` directamente desde la tarjeta SD, convertirlos al vuelo al formato nativo de 64 colores del VDP (**`RGBA2222`**) y mostrarlos centrados en pantalla o cargarlos en *buffers* de video para usarlos desde BBC BASIC o programas en C.
 
 ---
 
