@@ -55,6 +55,7 @@ This repository includes the following programs and tools:
 * **updatedb**
 * **uptime**
 * **vbmp**
+* **ver**
 * **wc**
 * **zget**
 
