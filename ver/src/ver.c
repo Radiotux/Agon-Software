@@ -26,6 +26,78 @@ static bool try_read_sysvar(char *name, char *out_buf, size_t max_len) {
     return false;
 }
 
+#define VDP_TIMEOUT 40000UL
+
+static void send_vdu(const uint8_t *seq, size_t len) {
+    for (size_t i = 0; i < len; i++) {
+        putch(seq[i]);
+    }
+}
+
+static bool wait_pflag(volatile SYSVAR *sv, uint8_t bit_mask) {
+    for (volatile uint32_t t = 0; t < VDP_TIMEOUT; t++) {
+        if (sv->vdp_pflags & bit_mask) {
+            return true;
+        }
+    }
+    return false;
+}
+
+static bool probe_general_poll(volatile uint8_t *sys_raw) {
+    uint8_t cmd[] = { 23, 0, 0x80, 0x5A };
+    sys_raw[sysvar_gp] = 0;
+    send_vdu(cmd, sizeof(cmd));
+    for (volatile uint32_t t = 0; t < VDP_TIMEOUT; t++) {
+        if (sys_raw[sysvar_gp] == 0x5A) {
+            return true;
+        }
+    }
+    return false;
+}
+
+static void print_vdp_version(volatile SYSVAR *sv) {
+    volatile uint8_t *sys_raw = (volatile uint8_t *)sv;
+
+    if (!probe_general_poll(sys_raw)) {
+        printf("VDP:    Agon VDP (No response)\r\n");
+        return;
+    }
+
+    /* 1. VDP 2.4.0+: Palette Read (VDU 23, 0, 0x94, 0) */
+    uint8_t cmd_pal[] = { 23, 0, 0x94, 0 };
+    sv->vdp_pflags &= ~(1 << 2);
+    send_vdu(cmd_pal, sizeof(cmd_pal));
+    bool has_2_4 = wait_pflag(sv, (1 << 2));
+
+    /* 2. VDP 2.7.0+: Logical Colour Resolve (VDU 23, 0, 0x94, 128) */
+    bool has_2_7 = false;
+    if (has_2_4) {
+        uint8_t cmd_log[] = { 23, 0, 0x94, 128 };
+        sv->vdp_pflags &= ~(1 << 2);
+        send_vdu(cmd_log, sizeof(cmd_log));
+        if (wait_pflag(sv, (1 << 2)) && sv->scrpixelIndex < 64) {
+            has_2_7 = true;
+        }
+    }
+
+    /* 3. VDP 2.8.0+: Graphics Char Read (VDU 23, 0, 0x93, 0; 0;) */
+    uint8_t cmd_chr[] = { 23, 0, 0x93, 0, 0, 0, 0 };
+    sv->vdp_pflags &= ~(1 << 1);
+    send_vdu(cmd_chr, sizeof(cmd_chr));
+    bool has_2_8 = wait_pflag(sv, (1 << 1));
+
+    if (has_2_8) {
+        printf("VDP:    Agon VDP 2.8.0+ (Console8 / Agon Platform)\r\n");
+    } else if (has_2_7) {
+        printf("VDP:    Agon VDP 2.7.x (Console8)\r\n");
+    } else if (has_2_4) {
+        printf("VDP:    Agon VDP 2.4.x - 2.6.x (Console8)\r\n");
+    } else {
+        printf("VDP:    Agon VDP 1.03 / 1.04 (Quark)\r\n");
+    }
+}
+
+
 static void print_mos_version(void) {
     volatile const uint8_t *rom = (volatile const uint8_t *)0x000040;
     const uint24_t end = 0x01FFF0 - 0x000040;
@@ -97,17 +169,8 @@ int main(int argc, char *argv[]) {
 
     print_mos_version();
 
-    uint8_t *sys_raw = (uint8_t *)sv;
-    sys_raw[sysvar_gp] = 0;
-    putch(23);
-    putch(0);
-    putch(0x80);
-    putch(0xAA);
-    for (volatile uint32_t t = 0; t < 30000; t++) {
-        if (sys_raw[sysvar_gp] == 0xAA) break;
-    }
+    print_vdp_version(sv);
 
-    printf("VDP:    %s\r\n", (sys_raw[sysvar_gp] == 0xAA) ? "Agon VDP (Online)" : "Agon VDP");
     printf("Screen: Mode %u (%ux%u, %u colours, %ux%u chars)\r\n",
            sv->scrMode, sv->scrWidth, sv->scrHeight, sv->scrColours, sv->scrCols, sv->scrRows);
 
