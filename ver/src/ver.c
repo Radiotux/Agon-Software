@@ -1,7 +1,7 @@
 /*
  * Title:       ver - Display MOS version, VDP status and system info on Agon Light
  * Author:      Roberto Alex Figueroa (Radiotux)
- * License:     zlib License
+ * License:     MIT License
  */
 
 #include <stdio.h>
