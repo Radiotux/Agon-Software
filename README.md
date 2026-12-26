@@ -34,6 +34,7 @@ This repository includes the following programs and tools:
 * **diff**
 * **echo**
 * **find**
+* **ftp**
 * **get**
 * **grep**
 * **head**
