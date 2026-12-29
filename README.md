@@ -7,12 +7,13 @@ This repository contains a collection of software developments and utilities des
 
 ## 🔗 Official Resources
 
-* **Toolchain:** Compiled and built using [AgonDev (C/C++ Toolchain)]([https://github.com/AgonCommunity/agondev)
+* **Toolchain:** Compiled and built using [AgonDev (C/C++ Toolchain)] https://github.com/AgonCommunity/agondev
 * **Fab Agon Emulator:** https://github.com/AgonCommunity/fab-agon-emulator
 * **Agon VDP:** https://github.com/AgonCommunity/agon-vdp
 * **Agon MOS:** https://github.com/AgonCommunity/agon-mos
+* **Agon ez80asm:** https://github.com/AgonCommunity/agon-ez80asm
 * **Agon Documentación en español:** https://radiotux.github.io/Agon-Docs-ES/
-* **Agon Documentation:** Refer to the [Agon Comunity Documentation](https://github.com/AgonCommunity/agon-docs) for comprehensive hardware and firmware guidelines.
+* **Agon Documentation:** Refer to the [Agon Comunity Documentation] https://github.com/AgonCommunity/agon-docs for comprehensive hardware and firmware guidelines.
 
 ## 🛠️ Compilation
 
